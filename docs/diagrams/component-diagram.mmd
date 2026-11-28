@@ -1,0 +1,32 @@
+flowchart LR
+    subgraph repo["Repository (source)"]
+        direction TB
+        C["content/<br/>kk.json · ru.json · en.json<br/>(all text)"]
+        T["template.mjs<br/>(semantic HTML structure)"]
+        B["scripts/build.mjs<br/>(Node, no dependencies)<br/>validates keys, renders pages"]
+        A["assets/<br/>css/style.css<br/>js/theme-init.js · main.js · root.js<br/>fonts/ (OFL)"]
+        H[".htaccess<br/>HTTPS redirect, headers, 404"]
+        C --> B
+        T --> B
+    end
+    subgraph dist["dist/ (release uploaded to InfinityFree htdocs)"]
+        direction TB
+        P["index.html · 404.html<br/>kk/ · ru/ · en/ index.html"]
+        AS["assets/"]
+        HT[".htaccess"]
+    end
+    B --> P
+    A --> AS
+    H --> HT
+    subgraph client["Visitor's browser"]
+        direction TB
+        TI["theme-init.js<br/>apply theme before paint"]
+        M["main.js<br/>menu · theme toggle · language links ·<br/>form validation · reveal"]
+        LS[("localStorage<br/>theme, lang")]
+        MC["Mail client (mailto:)"]
+    end
+    P --> TI
+    P --> M
+    M <--> LS
+    TI --> LS
+    M --> MC

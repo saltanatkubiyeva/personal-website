@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser
+    participant S as InfinityFree web server
+    participant JS as main.js
+    participant LS as localStorage
+
+    V->>B: Open https://saltanatkubiyeva.../
+    B->>S: GET /
+    S-->>B: index.html (root chooser)
+    B->>LS: read "lang"
+    alt saved language exists
+        LS-->>B: "ru"
+    else no saved language
+        B->>B: match navigator.languages to kk / ru / en (default en)
+    end
+    B->>S: GET /ru/
+    S-->>B: ru/index.html (lang="ru", UTF-8)
+    V->>B: Scroll to #projects
+    JS->>JS: IntersectionObserver marks current section
+    JS->>B: update language links to /kk/#projects, /en/#projects
+    V->>B: Click "Қаз"
+    JS->>LS: save "lang" = "kk"
+    B->>S: GET /kk/#projects
+    S-->>B: kk/index.html
+    B->>V: Kazakh page scrolled to #projects

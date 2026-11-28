@@ -1,0 +1,19 @@
+flowchart TD
+    root["/ (index.html)<br/>language detection<br/>+ links to KK / RU / EN"]
+    root --> kk["/kk/ — Қазақша"]
+    root --> ru["/ru/ — Русский"]
+    root --> en["/en/ — English"]
+    nf["/404.html<br/>links to all languages"]
+    subgraph page["Each language page (same structure)"]
+        s1["#home — name, intro"]
+        s2["#education — KBTU, school"]
+        s3["#courses — completed subjects"]
+        s4["#projects — GitHub projects"]
+        s5["#interests — hobbies & activities"]
+        s6["#plans — future plans"]
+        s7["#contact — links + form"]
+        s8["footer — privacy statement"]
+    end
+    en --> page
+    ru --> page
+    kk --> page
